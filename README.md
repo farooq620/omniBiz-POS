@@ -33,7 +33,8 @@ A shop owner can scan a barcode, bill a customer, deduct stock automatically, re
 
 | | |
 |---|---|
-| **Overview dashboard** <br> ![Overview](docs/screenshots/Screenshot_2026-12-12_185746.jpg) | **Billing (POS)** <br> ![Billing](docs/screenshots/02-billing.png) |
+| **Overview dashboard** <br> ![Overview](<img width="1366" height="640" alt="Screenshot 2026-12-12 185746" src="https://github.com/user-attachments/assets/d977d87d-078a-4723-b541-f37088db019e" />
+) | **Billing (POS)** <br> ![Billing](docs/screenshots/02-billing.png) |
 | **Sales History** <br> ![Sales History](docs/screenshots/03-sales-history.png) | **Tables (Restaurant)** <br> ![Tables](docs/screenshots/04-tables.png) |
 | **Products** <br> ![Products](docs/screenshots/05-products.png) | **Categories** <br> ![Categories](docs/screenshots/06-categories.png) |
 | **Customers** <br> ![Customers](docs/screenshots/07-customers.png) | **Suppliers** <br> ![Suppliers](docs/screenshots/08-suppliers.png) |
