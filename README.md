@@ -34,13 +34,27 @@ A shop owner can scan a barcode, bill a customer, deduct stock automatically, re
 | | |
 |---|---|
 | **Overview dashboard** <br> ![Overview](<img width="1366" height="640" alt="Screenshot 2026-12-12 185746" src="https://github.com/user-attachments/assets/d977d87d-078a-4723-b541-f37088db019e" />
-) | **Billing (POS)** <br> ![Billing](docs/screenshots/02-billing.png) |
-| **Sales History** <br> ![Sales History](docs/screenshots/03-sales-history.png) | **Tables (Restaurant)** <br> ![Tables](docs/screenshots/04-tables.png) |
-| **Products** <br> ![Products](docs/screenshots/05-products.png) | **Categories** <br> ![Categories](docs/screenshots/06-categories.png) |
-| **Customers** <br> ![Customers](docs/screenshots/07-customers.png) | **Suppliers** <br> ![Suppliers](docs/screenshots/08-suppliers.png) |
-| **Purchases** <br> ![Purchases](docs/screenshots/09-purchases.png) | **Expenses** <br> ![Expenses](docs/screenshots/10-expenses.png) |
-| **Reports (P&L, Excel export)** <br> ![Reports](docs/screenshots/11-reports.png) | **Staff & Permissions** <br> ![Staff](docs/screenshots/12-staff.png) |
-| **Settings** <br> ![Settings](docs/screenshots/13-settings.png) | **Customer bill / Kitchen token (PDF)** <br> ![Bill](docs/screenshots/14-bill-and-kot.png) |
+) | **Billing (POS)** <br> ![Billing](<img width="1350" height="638" alt="Screenshot 2026-12-12 190240" src="https://github.com/user-attachments/assets/b8695730-4d58-4045-9d05-9476b89cd1c1" />
+) |
+| **Sales History** <br> ![Sales History](<img width="1349" height="641" alt="Screenshot 2026-12-12 190258" src="https://github.com/user-attachments/assets/09512a0e-1173-406e-907e-4cf44f9d6586" />
+) | **Tables (Restaurant)** <br> ![Tables](<img width="1366" height="638" alt="Screenshot 2026-12-12 190327" src="https://github.com/user-attachments/assets/8edf1f9f-a575-4cf2-ade8-77e4d0a23664" />
+) |
+| **Products** <br> ![Products](<img width="1366" height="639" alt="Screenshot 2026-12-12 190400" src="https://github.com/user-attachments/assets/6c397829-c1c7-4f65-9547-6c40adff1968" />
+) | **Categories** <br> ![Categories](
+<img width="1366" height="640" alt="Screenshot 2026-12-12 190416" src="https://github.com/user-attachments/assets/c939d1a3-2cd1-47e4-a8a4-54e3d9b1da2a" />
+) |
+| **Customers** <br> ![Customers](<img width="1366" height="641" alt="Screenshot 2026-12-12 190431" src="https://github.com/user-attachments/assets/1bcc1c52-4da5-4359-97a6-83f9401a50ac" />
+) | **Suppliers** <br> ![Suppliers](<img width="1366" height="639" alt="Screenshot 2026-12-12 190449" src="https://github.com/user-attachments/assets/38a0f3bd-21d5-4c6f-a09c-9edf509b0196" />
+) |
+| **Purchases** <br> ![Purchases](<img width="1366" height="645" alt="Screenshot 2026-12-12 190503" src="https://github.com/user-attachments/assets/ce0687b8-f8ea-42ad-8820-9c416abb1795" />
+) | **Expenses** <br> ![Expenses](<img width="1366" height="646" alt="Screenshot 2026-12-12 190515" src="https://github.com/user-attachments/assets/b1148f9f-abc7-4a58-9e18-2f5d92fe02df" />
+) |
+| **Reports (P&L, Excel export)** <br> ![Reports](<img width="1366" height="637" alt="Screenshot 2026-12-12 190533" src="https://github.com/user-attachments/assets/0574d4c5-858e-4aae-8398-2c3228910cac" />
+) | **Staff & Permissions** <br> ![Staff](<img width="1366" height="642" alt="Screenshot 2026-12-12 190547" src="https://github.com/user-attachments/assets/cc6f888b-a61f-42d9-af61-5b8cc666b9b4" />
+) |
+| **Settings** <br> ![Settings](<img width="1366" height="642" alt="Screenshot 2026-12-12 190547" src="https://github.com/user-attachments/assets/065c362f-187b-4397-9c28-56602a9146ae" />
+) | **Customer bill / Kitchen token (PDF)** <br> ![Bill](<img width="304" height="528" alt="Screenshot 2026-12-12 202822" src="https://github.com/user-attachments/assets/31b1441a-36a4-4118-a5c0-2647b2452fc5" />
+) |
 
 ---
 
