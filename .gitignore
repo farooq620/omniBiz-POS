@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Environment variables (Secret keys)
+.env
+.env.*
+!.env.example
+
+# Build & PWA folders
+dist/
+dev-dist/
+build/
+.vite/
+
+# Logs & System files
+npm-debug.log*
+*.log
+.vscode/
+.DS_Store
+Thumbs.db

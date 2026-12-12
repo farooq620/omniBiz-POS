@@ -1,0 +1,337 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum BusinessCategory {
+  RESTAURANT
+  BAKERY
+  CLOTHING
+  SHOES
+  GROCERY
+  GENERAL_RETAIL
+  WHOLESALE
+  ECOMMERCE
+  ELECTRONICS
+  PHARMACY
+  COSMETICS
+  JEWELRY
+  FURNITURE
+  HARDWARE
+  AUTO_PARTS
+  BOOKSTORE
+  IT_STORE
+  MOBILE_ACCESSORIES
+  SALON
+  BARBER
+  SPA
+  GYM
+  REPAIR_CENTER
+  CAR_WASH
+  LAUNDRY
+  PRINTING
+  ELECTRICAL_SHOP
+  PET_STORE
+  FLORIST
+  TRAVEL_SERVICE
+  EDUCATION
+  EVENT_SERVICES
+  CONSTRUCTION
+  DISTRIBUTOR
+  MANUFACTURING
+  CUSTOM_OTHER
+}
+
+model Business {
+  id        String           @id @default(uuid())
+  name      String
+  category  BusinessCategory
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+
+  country  String @default("PK")
+  currency String @default("PKR")
+
+  status             String    @default("active") // active, suspended
+  subscriptionPlan   String    @default("trial") // trial, basic, pro
+  subscriptionExpiry DateTime?
+  subscriptionPrice  Float     @default(0)
+
+  users      User[]
+  categories Category[]
+  products   Product[]
+  customers  Customer[]
+  sales      Sale[]
+  tables     Table[]
+  suppliers  Supplier[]
+  purchases  Purchase[]
+  expenses   Expense[]
+}
+
+model User {
+  id         String   @id @default(uuid())
+  name       String
+  email      String   @unique
+  password   String
+  role       String   @default("owner")
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id])
+
+  isVerified   Boolean   @default(false)
+  otpCode      String?
+  otpExpiresAt DateTime?
+  otpPurpose   String?
+
+  approvalStatus String  @default("PENDING")
+  approvalToken  String? @unique
+
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  sales       Sale[]
+  purchases   Purchase[]
+  permissions String[]   @default([])
+  isActive    Boolean    @default(true)
+  isBlocked   Boolean    @default(false) // ADD — Point 4 (block/unblock)
+  sessions    Session[]
+}
+
+model Category {
+  id         String    @id @default(uuid())
+  name       String
+  businessId String
+  business   Business  @relation(fields: [businessId], references: [id])
+  products   Product[]
+  createdAt  DateTime  @default(now())
+
+  @@unique([businessId, name])
+}
+
+model Product {
+  id         String   @id @default(uuid())
+  name       String
+  sku        String?
+  barcode    String?
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id])
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id])
+
+  costPrice    Float
+  sellingPrice Float
+  stockQty     Int     @default(0)
+  unit         String?
+  imageUrl     String?
+
+  size         String?
+  color        String?
+  variant      String?
+  brand        String?
+  model        String?
+  serialNumber String?
+  warranty     String?
+  batchNumber  String?
+  expiryDate   DateTime?
+  dimensions   String?
+
+  isActive      Boolean        @default(true)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  saleItems     SaleItem[]
+  purchaseItems PurchaseItem[]
+
+  @@unique([businessId, barcode]) // ek business mein barcode duplicate na ho
+  @@index([businessId])
+}
+
+model Customer {
+  id         String   @id @default(uuid())
+  name       String
+  phone      String?
+  email      String?
+  address    String?
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id])
+  sales      Sale[]
+  createdAt  DateTime @default(now())
+
+  @@index([businessId])
+}
+
+model Sale {
+  id         String    @id @default(uuid())
+  invoiceNo  String
+  businessId String
+  business   Business  @relation(fields: [businessId], references: [id])
+  customerId String?
+  customer   Customer? @relation(fields: [customerId], references: [id])
+  userId     String
+  user       User      @relation(fields: [userId], references: [id])
+
+  items SaleItem[]
+
+  subtotal      Float
+  discount      Float  @default(0)
+  tax           Float  @default(0)
+  total         Float
+  paidAmount    Float  @default(0)
+  paymentStatus String @default("paid") // paid, partial, unpaid
+  paymentMethod String @default("cash") // cash, card, online
+
+  orderType       String  @default("retail") // retail, dine_in, takeaway, delivery, online
+  orderStatus     String  @default("pending") // pending, confirmed, shipped, delivered (e-commerce ke liye)
+  tableId         String?
+  table           Table?  @relation(fields: [tableId], references: [id])
+  shippingAddress String?
+
+  clientRef String?
+
+  createdAt DateTime @default(now())
+
+  @@unique([businessId, clientRef])
+  @@unique([businessId, invoiceNo])
+  @@index([businessId])
+}
+
+model SaleItem {
+  id        String  @id @default(uuid())
+  saleId    String
+  sale      Sale    @relation(fields: [saleId], references: [id])
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+
+  quantity    Int
+  priceAtSale Float
+  lineTotal   Float
+}
+
+model Table {
+  id         String   @id @default(uuid())
+  number     String
+  capacity   Int?
+  status     String   @default("free") // free, occupied, reserved
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id])
+  sales      Sale[]
+  createdAt  DateTime @default(now())
+
+  @@unique([businessId, number])
+}
+
+model Supplier {
+  id         String     @id @default(uuid())
+  name       String
+  phone      String?
+  email      String?
+  address    String?
+  businessId String
+  business   Business   @relation(fields: [businessId], references: [id])
+  purchases  Purchase[]
+  createdAt  DateTime   @default(now())
+
+  @@index([businessId])
+}
+
+model Purchase {
+  id         String    @id @default(uuid())
+  purchaseNo String
+  businessId String
+  business   Business  @relation(fields: [businessId], references: [id])
+  supplierId String?
+  supplier   Supplier? @relation(fields: [supplierId], references: [id])
+  userId     String
+  user       User      @relation(fields: [userId], references: [id])
+
+  items PurchaseItem[]
+
+  subtotal      Float
+  discount      Float  @default(0)
+  tax           Float  @default(0)
+  total         Float
+  paidAmount    Float  @default(0)
+  paymentStatus String @default("paid")
+
+  createdAt DateTime @default(now())
+
+  @@unique([businessId, purchaseNo])
+  @@index([businessId])
+}
+
+model PurchaseItem {
+  id         String   @id @default(uuid())
+  purchaseId String
+  purchase   Purchase @relation(fields: [purchaseId], references: [id])
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id])
+
+  quantity       Int
+  costAtPurchase Float
+  lineTotal      Float
+}
+
+model SuperAdmin {
+  id        String     @id @default(uuid())
+  name      String
+  email     String     @unique
+  password  String
+  createdAt DateTime   @default(now())
+  auditLogs AuditLog[]
+}
+
+model Session {
+  id           String    @id @default(uuid())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id])
+  businessId   String
+  ipAddress    String?
+  device       String?
+  isActive     Boolean   @default(true)
+  loginAt      DateTime  @default(now())
+  lastActiveAt DateTime  @default(now())
+  loggedOutAt  DateTime?
+
+  @@index([userId])
+  @@index([businessId])
+}
+
+model AuditLog {
+  id           String     @id @default(uuid())
+  superAdminId String
+  superAdmin   SuperAdmin @relation(fields: [superAdminId], references: [id])
+  action       String // e.g. "SUSPEND_BUSINESS", "FORCE_LOGOUT", "UPDATE_SUBSCRIPTION"
+  targetType   String? // "Business", "User", "Session"
+  targetId     String?
+  details      String?
+  createdAt    DateTime   @default(now())
+
+  @@index([superAdminId])
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  phone     String
+  email     String
+  message   String
+  status    String   @default("new")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model Expense {
+  id         String   @id @default(uuid())
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id])
+  title      String
+  amount     Float
+  category   String?
+  note       String?
+  createdAt  DateTime @default(now())
+
+  @@index([businessId])
+}
