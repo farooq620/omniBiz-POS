@@ -1,226 +1,317 @@
 <div align="center">
 
-# 🧾 OmniBiz: Multi-Business POS System
+<img src="https://capsule-render.vercel.app/api?type=waving&height=240&color=0f4c3f&section=header&text=OmniBiz&fontSize=76&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Multi-Business%20POS%20%26%20Management%20Platform&descAlignY=60&descSize=20" alt="OmniBiz banner" width="100%">
 
-**A cloud-based, multi-tenant POS, billing, inventory and business-management platform. One codebase and one database serve many different businesses, from retail shops to restaurants and online stores.**
+<a href="https://github.com/farooq620/omniBiz-POS">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=900&color=D97706&center=true&vCenter=true&width=760&height=44&lines=Scan.+Bill.+Print.+Repeat.;One+platform+%7C+Many+businesses;POS+%7C+Inventory+%7C+Purchases+%7C+Reports+%7C+Staff" alt="Typing animation">
+</a>
 
-![React](https://img.shields.io/badge/Frontend-React-61DAFB?logo=react&logoColor=black)
-![Node.js](https://img.shields.io/badge/Backend-Node.js%20%2B%20Express-339933?logo=node.js&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL%20(Supabase)-4169E1?logo=postgresql&logoColor=white)
-![Prisma](https://img.shields.io/badge/ORM-Prisma%207-2D3748?logo=prisma&logoColor=white)
-![Auth](https://img.shields.io/badge/Auth-JWT%20%2B%20Email%20OTP-orange)
-![Status](https://img.shields.io/badge/Status-Backend%20%2B%20Frontend%20working-brightgreen)
+<br>
 
+![React](https://img.shields.io/badge/React-Frontend-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-Express-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-7-2D3748?style=for-the-badge&logo=prisma&logoColor=white)
+![JWT](https://img.shields.io/badge/Auth-JWT%20%2B%20OTP-D97706?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+
+![Status](https://img.shields.io/badge/status-working-0f4c3f?style=flat-square)
+![Multi-tenant](https://img.shields.io/badge/architecture-multi--tenant-D97706?style=flat-square)
+![PDF](https://img.shields.io/badge/bills-PDF%20%2B%20KOT-0f4c3f?style=flat-square)
+![Reports](https://img.shields.io/badge/reports-Excel%20export-D97706?style=flat-square)
+
+**One codebase. One database. Many businesses. Zero data mix-ups.**
+
+[📸 Screenshots](#screenshots) · [✨ Features](#features) · [🧱 Architecture](#architecture) · [🚀 Quick Start](#quick-start) · [🔌 API](#api) · [🗺️ Roadmap](#roadmap)
+
+</div>
+
+<br>
+
+<a id="hero"></a>
+
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/d977d87d-078a-4723-b541-f37088db019e" alt="OmniBiz dashboard" width="94%">
+  <br>
+  <sub><i>The OmniBiz dashboard: today's sales, bills, net profit and low-stock alerts at a glance.</i></sub>
 </div>
 
 ---
 
-## 📖 Overview
+## 👋 What is OmniBiz?
 
-**OmniBiz** lets many businesses sign up on one platform. Each owner picks a **business category** (Restaurant / Cafe, Retail, Clothing, Grocery, Wholesale, E-commerce, Salon, Gym, Education, Repair Center, Custom, and more) and gets a dashboard with only the modules that matter to them.
+**OmniBiz** is a cloud-based **multi-tenant POS, billing and business-management platform**. A business signs up, picks its **category** (Restaurant / Cafe, Retail, Grocery, Clothing, Wholesale, E-commerce, and more) and instantly gets a dashboard with only the modules it needs.
 
-Every business is fully isolated. All data is scoped by `businessId`, so one business can never see another's products, customers, sales or reports.
+A shop owner scans a barcode, bills the customer, and stock updates by itself. A restaurant also gets **tables** and a **Kitchen Order Token** that shows items and quantities but no prices. Every business sees only its own data, always.
 
-A shop owner can scan a barcode, bill a customer, deduct stock automatically, record purchases and expenses, see profit and loss, and print a clean PDF invoice. A restaurant can also manage tables and print a **Kitchen Order Token (KOT)** that shows items and quantities but no prices.
+> [!TIP]
+> Every printed bill carries a customizable **"Powered by …"** line, so you can white-label OmniBiz for each client.
 
-> Printed bills carry a customizable **"Powered by …"** line, so the system can be white-labelled for each deployment.
+<br>
+
+<table>
+<tr>
+<td width="33%" valign="top" align="center">
+
+### 🏢 Many businesses
+One platform serves many shops. All data is scoped by `businessId`, so nothing ever leaks across tenants.
+
+</td>
+<td width="33%" valign="top" align="center">
+
+### ⚡ Fast checkout
+Scan, add, pay, print. Stock is deducted automatically and old invoices never change when prices do.
+
+</td>
+<td width="33%" valign="top" align="center">
+
+### 📊 Clear numbers
+Sales, purchases, expenses and profit and loss in one place, with one-click **Excel export**.
+
+</td>
+</tr>
+</table>
 
 ---
+
+<a id="screenshots"></a>
 
 ## 📸 Screenshots
 
-> Add your screenshots in `docs/screenshots/` using the file names below.
+### 🖥️ Daily operations
 
-| | |
-|---|---|
-| **Overview dashboard** <br> ![Overview](<img width="1366" height="640" alt="Screenshot 2026-12-12 185746" src="https://github.com/user-attachments/assets/d977d87d-078a-4723-b541-f37088db019e" />
-) | **Billing (POS)** <br> ![Billing](<img width="1350" height="638" alt="Screenshot 2026-12-12 190240" src="https://github.com/user-attachments/assets/b8695730-4d58-4045-9d05-9476b89cd1c1" />
-) |
-| **Sales History** <br> ![Sales History](<img width="1349" height="641" alt="Screenshot 2026-12-12 190258" src="https://github.com/user-attachments/assets/09512a0e-1173-406e-907e-4cf44f9d6586" />
-) | **Tables (Restaurant)** <br> ![Tables](<img width="1366" height="638" alt="Screenshot 2026-12-12 190327" src="https://github.com/user-attachments/assets/8edf1f9f-a575-4cf2-ade8-77e4d0a23664" />
-) |
-| **Products** <br><img width="1366" height="639" alt="Screenshot 2026-12-12 190400" src="https://github.com/user-attachments/assets/6c397829-c1c7-4f65-9547-6c40adff1968" />
- <br>
-<img width="1366" height="640" alt="Screenshot 2026-12-12 190416" src="https://github.com/user-attachments/assets/c939d1a3-2cd1-47e4-a8a4-54e3d9b1da2a" />
+<table>
+<tr>
+<td width="50%" valign="top">
+<h4>🧾 Billing (POS)</h4>
+<sub>Scan a barcode or search by name, add discount and tax, take payment, complete the sale.</sub>
+<br><br>
+<img src="https://github.com/user-attachments/assets/b8695730-4d58-4045-9d05-9476b89cd1c1" alt="Billing screen" width="100%">
+</td>
+<td width="50%" valign="top">
+<h4>🧮 Sales History</h4>
+<sub>Every invoice with date, customer, total and a paid / partial badge. Filter by date and status.</sub>
+<br><br>
+<img src="https://github.com/user-attachments/assets/09512a0e-1173-406e-907e-4cf44f9d6586" alt="Sales history" width="100%">
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h4>🍽️ Tables (Restaurant)</h4>
+<sub>Live table cards with seats and status: free, occupied or reserved.</sub>
+<br><br>
+<img src="https://github.com/user-attachments/assets/8edf1f9f-a575-4cf2-ade8-77e4d0a23664" alt="Tables" width="100%">
+</td>
+<td width="50%" valign="top">
+<h4>👥 Customers</h4>
+<sub>Search, edit and open any customer to see their full purchase history.</sub>
+<br><br>
+<img src="https://github.com/user-attachments/assets/1bcc1c52-4da5-4359-97a6-83f9401a50ac" alt="Customers" width="100%">
+</td>
+</tr>
+</table>
 
- <br> ![Customers](<img width="1366" height="641" alt="Screenshot 2026-12-12 190431" src="https://github.com/user-attachments/assets/1bcc1c52-4da5-4359-97a6-83f9401a50ac" />
-) | **Suppliers** <br> ![Suppliers](<img width="1366" height="639" alt="Screenshot 2026-12-12 190449" src="https://github.com/user-attachments/assets/38a0f3bd-21d5-4c6f-a09c-9edf509b0196" />
- <br> ![Purchases](<img width="1366" height="645" alt="Screenshot 2026-12-12 190503" src="https://github.com/user-attachments/assets/ce0687b8-f8ea-42ad-8820-9c416abb1795" />
-) | **Expenses** <br> ![Expenses](<img width="1366" height="646" alt="Screenshot 2026-12-12 190515" src="https://github.com/user-attachments/assets/b1148f9f-abc7-4a58-9e18-2f5d92fe02df" />
-) |
-| **Reports (P&L, Excel export)** <br> ![Reports](<img width="1366" height="637" alt="Screenshot 2026-12-12 190533" src="https://github.com/user-attachments/assets/0574d4c5-858e-4aae-8398-2c3228910cac" />
-) | **Staff & Permissions** <br> ![Staff](<img width="1366" height="642" alt="Screenshot 2026-12-12 190547" src="https://github.com/user-attachments/assets/cc6f888b-a61f-42d9-af61-5b8cc666b9b4" />
-) |
-| **Settings** <br> ![Settings](<img width="1366" height="642" alt="Screenshot 2026-12-12 190547" src="https://github.com/user-attachments/assets/065c362f-187b-4397-9c28-56602a9146ae" />
-) | **Customer bill / Kitchen token (PDF)** <br> ![Bill](<img width="304" height="528" alt="Screenshot 2026-12-12 202822" src="https://github.com/user-attachments/assets/31b1441a-36a4-4118-a5c0-2647b2452fc5" />
-) |
+### 📦 Stock and suppliers
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<h4>📦 Products</h4>
+<sub>Cost, price, stock and an auto-generated barcode per product. Low-stock filter and Print All Barcodes.</sub>
+<br><br>
+<img src="https://github.com/user-attachments/assets/6c397829-c1c7-4f65-9547-6c40adff1968" alt="Products" width="100%">
+</td>
+<td width="50%" valign="top">
+<h4>🗂️ Categories</h4>
+<sub>Keep the catalog organized, one business at a time.</sub>
+<br><br>
+<img src="https://github.com/user-attachments/assets/c939d1a3-2cd1-47e4-a8a4-54e3d9b1da2a" alt="Categories" width="100%">
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h4>🚚 Suppliers</h4>
+<sub>Your suppliers in one searchable list.</sub>
+<br><br>
+<img src="https://github.com/user-attachments/assets/38a0f3bd-21d5-4c6f-a09c-9edf509b0196" alt="Suppliers" width="100%">
+</td>
+<td width="50%" valign="top">
+<h4>🛍️ Purchases</h4>
+<sub>Purchase invoices (<code>PUR-…</code>) that feed stock and cost-of-goods reporting.</sub>
+<br><br>
+<img src="https://github.com/user-attachments/assets/ce0687b8-f8ea-42ad-8820-9c416abb1795" alt="Purchases" width="100%">
+</td>
+</tr>
+</table>
+
+### 📈 Money and control
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<h4>💸 Expenses</h4>
+<sub>Track every expense by title, category and date, with a running total.</sub>
+<br><br>
+<img src="https://github.com/user-attachments/assets/b1148f9f-abc7-4a58-9e18-2f5d92fe02df" alt="Expenses" width="100%">
+</td>
+<td width="50%" valign="top">
+<h4>📊 Reports</h4>
+<sub>Sales summary, profit and loss, inventory value and a visual breakdown. Export to Excel.</sub>
+<br><br>
+<img src="https://github.com/user-attachments/assets/0574d4c5-858e-4aae-8398-2c3228910cac" alt="Reports" width="100%">
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h4>🧑‍💼 Staff and permissions</h4>
+<sub>Add staff, give each person only the access they need, deactivate or remove anytime.</sub>
+<br><br>
+<img src="https://github.com/user-attachments/assets/cc6f888b-a61f-42d9-af61-5b8cc666b9b4" alt="Staff" width="100%">
+</td>
+<td width="50%" valign="top">
+<h4>⚙️ Settings</h4>
+<sub>Business profile, country and currency, account details and password change.</sub>
+<br><br>
+<img src="https://github.com/user-attachments/assets/065c362f-187b-4397-9c28-56602a9146ae" alt="Settings" width="100%">
+</td>
+</tr>
+</table>
+
+### 🖨️ Printing
+
+<table>
+<tr>
+<td width="34%" valign="top" align="center">
+<img src="https://github.com/user-attachments/assets/31b1441a-36a4-4118-a5c0-2647b2452fc5" alt="Customer bill PDF" width="100%">
+<br>
+<sub><i>Customer bill (PDF)</i></sub>
+</td>
+<td width="66%" valign="top">
+
+#### Two PDFs, one click
+
+**🧾 Customer bill**
+Clean fixed-column layout with invoice number, date, customer, items, subtotal, discount, net amount, payment status, a scannable barcode and your own footer line.
+
+**👨‍🍳 Kitchen token (KOT)**
+Items and quantities only, with token number, time and table number. **No prices**, so the kitchen sees just what to cook.
+
+</td>
+</tr>
+</table>
 
 ---
 
+<a id="features"></a>
+
 ## ✨ Features
 
-### 🔐 Authentication & Multi-Tenancy
-- Business and owner registration with **bcrypt**-hashed passwords
-- **Email OTP verification**, so fake or mistyped emails cannot register
-- **Admin approval workflow**: new accounts stay `PENDING` until approved (one-click email link or API)
-- **JWT dual-token system**: short-lived access token (15 min) plus an `httpOnly` refresh cookie (7 days, XSS-safe)
-- Forgot / reset password through OTP, and **change password** from Settings
-- **Strict tenant isolation**: every record carries a `businessId`
-- Business category chosen at signup; the dashboard header shows the business name and category
+| | Area | What you get |
+|---|---|---|
+| 🔐 | **Auth and tenancy** | Business and owner signup · bcrypt hashing · **email OTP** · **admin approval** (one-click email link or API) · JWT access token (15 min) + `httpOnly` refresh cookie (7 days) · forgot and change password · strict `businessId` isolation |
+| 📊 | **Dashboard** | Quick actions (New sale, Add product, Customers, Add expense) · Today's sales · Bills today · Net profit today · Low stock items |
+| 🧮 | **Billing / POS** | Barcode or SKU scan with Enter · product-name search fallback · repeat scans merge into quantity · out-of-stock items blocked · walk-in or existing customer · discount and tax · amount paid and payment method · `paid` / `partial` status |
+| 🧾 | **Sales history** | Filter by date and payment status · view full invoice · **cancel a sale and restore stock** · **`priceAtSale`** locks each line price so old invoices never change |
+| 📦 | **Products and stock** | Categories · cost, price and stock · **variants** (size, color) · low-stock filter · **auto-generated barcodes** · Print All Barcodes · barcode lookup API · stock updates on sales, cancellations and purchases |
+| 🍽️ | **Restaurant** | Tables with live status · order types `retail` `dine_in` `takeaway` `delivery` `online` · sale linked to table (`occupied` on order, `free` when billed) · **KOT** PDF |
+| 🛒 | **E-commerce** | Public online catalog endpoint · order status `pending → confirmed → shipped → delivered` · shipping fields · payment-gateway base |
+| 👥 | **Customers and suppliers** | Create, search, edit, delete · customer sales history |
+| 🚚 | **Purchases** | Supplier purchase invoices with date, supplier and total · feeds stock and cost of goods |
+| 💸 | **Expenses** | Title, category, date and amount · running total · flows into profit and loss |
+| 📈 | **Reports** | Sales summary · **profit and loss** · inventory value · breakdown chart · **Excel export** |
+| 🧑‍💼 | **Staff** | Staff accounts · granular permissions (for example Manage products, Use billing / POS) · activate, deactivate or remove |
+| ⚙️ | **Settings** | Business name · locked business type · country and currency (for example PKR) · change password |
+| 🖨️ | **PDF printing** | Customer bill and kitchen token, with a customizable "Powered by" line |
 
-### 📊 Dashboard (Overview)
-- Greeting with the business name and quick actions: **New sale**, **Add product**, **Customers**, **Add expense**
-- Live cards for **Today's sales**, **Bills today**, **Net profit today** and **Low stock items**
+### 🏪 Built for many business types
 
-### 🧮 Billing / POS
-- Scan a barcode or type a SKU and press Enter to add the item to the cart (USB and Bluetooth scanners work like a keyboard)
-- Manual **product-name search** as a fallback when no scanner is available
-- Repeated scan of the same product increases its quantity; out-of-stock items are blocked
-- **Customer select**: walk-in or an existing customer
-- **Discount** and **tax** fields with a live subtotal and total
-- **Amount paid** and **payment method** (Cash and others), with payment status `paid` / `partial`
-- **Complete Sale** creates the invoice, deducts stock and generates the PDF bill
+| Available now | Planned modules |
+|---|---|
+| 🍽️ Restaurant / Cafe · 🛒 Retail · 🥦 Grocery · 👕 Clothing · 📦 Wholesale · 🌐 E-commerce · ✏️ Custom | 💈 Salon / Barber / Spa · 🏋️ Gym · 🎓 Education · 🔧 Repair Center |
 
-### 🧾 Sales History
-- Full invoice list with invoice number, date and time, customer, total and status badge
-- Filters by **date range** and **payment status**
-- **View** shows the complete invoice; sales can be **cancelled**, which restores stock
-- **`priceAtSale`** locks the price on every line item, so later price changes never alter old invoices
+---
 
-### 📦 Products, Categories & Inventory
-- Business-scoped **Categories** (create, edit, delete)
-- **Products** with cost price, selling price, stock quantity and category
-- **Product variants** (size, color, etc.) with separate stock
-- Product search and a **Low stock only** filter
-- **Barcode generator**: a unique barcode is created automatically when none is supplied
-- **Print All Barcodes** for label printing, plus a barcode lookup endpoint used by the billing screen
-- Stock updates automatically on every sale, cancellation and purchase
+<a id="architecture"></a>
 
-### 🍽️ Restaurant Module
-- **Tables** with name or number, seat capacity and live status (`free` / `occupied` / `reserved`)
-- **Order types**: `retail`, `dine_in`, `takeaway`, `delivery`, `online`
-- A sale can be linked to a table (`tableId`); the table becomes **occupied** on order and **free** when the bill is cleared
-- **Kitchen Order Token (KOT)** PDF with the table number, showing item and quantity only (no prices)
+## 🧱 Architecture
 
-### 🛒 E-commerce Module
-- Public **online product catalog** endpoint
-- **Order status tracking**: `pending → confirmed → shipped → delivered`
-- Shipping and delivery address fields on sales
-- Base structure for payment-gateway integration
+```mermaid
+flowchart LR
+    A["👤 Owner / Staff<br/>React app"] -->|"JWT"| B["⚙️ Express API"]
+    B --> C["🧠 Prisma 7"]
+    C --> D[("🐘 PostgreSQL<br/>Supabase")]
+    B --> E["📄 PDFKit<br/>Bills and KOT"]
+    B --> F["✉️ SMTP<br/>OTP and approvals"]
+```
 
-### 👥 Customers & Suppliers
-- **Customers**: create, search by name, edit, delete, and open a customer to see their **sales history**
-- **Suppliers**: create, search by name, edit, delete
+### How a sale stays safe
 
-### 🚚 Purchases
-- Record **purchase invoices** (`PUR-…` numbers) from suppliers, with date, supplier and total
-- View the details of each purchase, which feeds stock and cost-of-goods reporting
-
-### 💸 Expenses
-- Add, edit and delete business expenses with title, category (for example Salary), date and amount
-- A running **total expenses** card; expenses flow into the profit and loss report
-
-### 📈 Reports
-- **Sales Summary**: total revenue, total sales, items sold, with **Export to Excel**
-- **Profit & Loss**: revenue, cost of goods, expenses and **net profit**
-- **Inventory**: total products, stock value, low stock items, with **Export to Excel**
-- **Profit & Loss breakdown** bar visualization
-
-### 🧑‍💼 Staff & Permissions
-- Owner can create **staff accounts** (name, email, role)
-- **Granular permissions** per staff member (for example Manage products, Use billing / POS, and more) shown as chips
-- **Deactivate / activate** or **remove** staff at any time
-
-### ⚙️ Settings
-- Business profile: business name (editable), business type (locked), **country** and **currency** (for example PKR)
-- Account card showing name, email and role, with a **Change password** link
-
-### 🖨️ PDF Printing
-- **Customer bill**: clean fixed-column layout with invoice number, date, customer, items, subtotal, discount, net amount, payment status, barcode and a customizable footer
-- **Kitchen token**: items and quantities only, with the token number and time
+```mermaid
+sequenceDiagram
+    participant C as Cashier
+    participant UI as React billing
+    participant API as Express API
+    participant DB as PostgreSQL
+    C->>UI: Scan barcode
+    UI->>API: Barcode lookup
+    API->>DB: Find product, scoped by businessId
+    DB-->>UI: Product
+    C->>UI: Complete sale
+    UI->>API: Create sale
+    API->>DB: One transaction - sale, items with priceAtSale, stock deducted
+    DB-->>API: Committed, or nothing saved on any error
+    API-->>UI: Invoice and PDF bill
+```
 
 ---
 
 ## 🛠️ Tech Stack
 
+<div align="center">
+
+<img src="https://skillicons.dev/icons?i=react,nodejs,express,postgres,prisma,supabase,js,git,github" alt="Tech stack icons">
+
+</div>
+
 | Layer | Technology |
 |---|---|
-| Frontend | React (billing screen, dashboard, management screens) |
+| Frontend | React |
 | Backend | Node.js, Express |
 | Database | PostgreSQL (hosted on Supabase) |
 | ORM | Prisma 7 with `@prisma/adapter-pg` |
-| Auth | JWT (access + refresh cookie), bcryptjs, email OTP (SMTP) |
-| PDF | PDFKit (customer bill and kitchen token) |
-| Reports | Excel export for sales and inventory |
+| Auth | JWT (access + refresh cookie), bcryptjs, email OTP via SMTP |
+| PDF | PDFKit |
+| Reports | Excel export (sales and inventory) |
 
 ---
 
-## 📁 Project Structure
+<a id="quick-start"></a>
 
-```
-pos-multi-business/
-├── backend/
-│   ├── prisma/
-│   │   └── schema.prisma          # All data models
-│   ├── src/
-│   │   ├── controllers/           # Business logic (auth, products, sales, purchases, expenses, reports, staff, …)
-│   │   ├── middleware/            # JWT auth, permission checks, super-admin check
-│   │   ├── routes/                # Express route definitions
-│   │   ├── utils/                 # jwt, otp, email, pdf, barcode helpers
-│   │   ├── app.js                 # Express app configuration
-│   │   └── server.js              # Server entry point
-│   ├── prisma.config.ts           # Prisma 7 config (datasource URL for migrations)
-│   ├── .env.example               # Environment variable template
-│   └── package.json
-└── frontend/                      # React application
-```
+## 🚀 Quick Start
 
----
+**Prerequisites:** Node.js 18+ · a PostgreSQL database (this project uses [Supabase](https://supabase.com)) · an SMTP account for OTP emails (for example a Gmail app password)
 
-## 🗄️ Data Model (Core)
-
-| Model | Purpose |
-|---|---|
-| `Business` | Tenant: name, category, country, currency, approval status |
-| `User` | Owner or staff linked to a business (role, permissions, active flag, OTP and approval fields) |
-| `Category` | Product categories (business-scoped) |
-| `Product` / `ProductVariant` | Items with SKU, barcode, cost and selling price, stock, optional category-specific fields |
-| `Customer` | Name, phone, email, address (business-scoped) |
-| `Supplier` | Supplier contact details |
-| `Purchase` / `PurchaseItem` | Supplier purchase invoices and their lines |
-| `Expense` | Title, category, date, amount |
-| `Sale` | `invoiceNo`, `subtotal`, `discount`, `tax`, `total`, `paidAmount`, `paymentStatus`, `paymentMethod`, `orderType`, `tableId`, shipping fields, order status |
-| `SaleItem` | `quantity`, `priceAtSale`, `lineTotal` |
-| `Table` | Restaurant tables with number, capacity and status |
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js 18+ and npm
-- A PostgreSQL database (this project uses [Supabase](https://supabase.com))
-- An SMTP account for OTP emails (for example a Gmail app password)
-
-### 1. Clone and install
+**1️⃣ Clone and install**
 
 ```bash
-git clone https://github.com/<your-username>/pos-multi-business.git
-cd pos-multi-business/backend
+git clone https://github.com/farooq620/omniBiz-POS.git
+cd omniBiz-POS/backend
 npm install
 ```
 
-### 2. Configure environment
+**2️⃣ Configure the environment**
 
 ```bash
 cp .env.example .env
 ```
 
+<details>
+<summary>📄 Example <code>.env</code> (click to open)</summary>
+
 ```env
-# Pooled connection (Supabase, port 6543) – used by the app at runtime
+# Pooled connection (Supabase, port 6543) - used by the app at runtime
 DATABASE_URL="postgresql://postgres.<project-ref>:<PASSWORD>@aws-0-ap-south-1.pooler.supabase.com:6543/postgres?pgbouncer=true"
 
-# Direct connection (port 5432) – used ONLY for migrations
+# Direct connection (port 5432) - used ONLY for migrations
 DIRECT_URL="postgresql://postgres.<project-ref>:<PASSWORD>@aws-0-ap-south-1.pooler.supabase.com:5432/postgres"
 
 # Auth
@@ -237,25 +328,26 @@ SMTP_PASS=your_app_password
 ADMIN_KEY=your_admin_key
 ```
 
-> ⚠️ The variable names above are examples. Use exactly the names in `.env.example`. **Never commit your real `.env`.**
+</details>
 
-### 3. Create the database tables
+> [!WARNING]
+> The variable names above are examples. Use exactly the names in `.env.example`, and **never commit your real `.env`**.
+
+**3️⃣ Create the database tables**
 
 ```bash
-npx prisma migrate dev --name init   # development
-# npx prisma migrate deploy          # production
+npx prisma migrate dev --name init     # development
+# npx prisma migrate deploy            # production
 npx prisma generate
 ```
 
-### 4. Run the backend
+**4️⃣ Start the backend** (runs on `http://localhost:5000`)
 
 ```bash
-npm run dev          # or: node src/server.js
+npm run dev        # or: node src/server.js
 ```
 
-The API starts on **http://localhost:5000**.
-
-### 5. Run the frontend
+**5️⃣ Start the frontend**
 
 ```bash
 cd ../frontend
@@ -265,11 +357,59 @@ npm run dev
 
 ---
 
-## 🔌 API Reference (Highlights)
+## 📁 Project Structure
 
-All business routes require `Authorization: Bearer <accessToken>`.
+```
+omniBiz-POS/
+├── backend/
+│   ├── prisma/
+│   │   └── schema.prisma        # all data models
+│   ├── src/
+│   │   ├── controllers/         # business logic
+│   │   ├── middleware/          # JWT auth, permissions, super-admin check
+│   │   ├── routes/              # Express routes
+│   │   ├── utils/               # jwt, otp, email, pdf, barcode helpers
+│   │   ├── app.js               # Express app config
+│   │   └── server.js            # entry point
+│   ├── prisma.config.ts         # Prisma 7 config (migration datasource)
+│   ├── .env.example
+│   └── package.json
+└── frontend/                    # React application
+```
 
-### Auth: `/api/auth`
+<details>
+<summary>🗄️ <b>Data model</b> (click to open)</summary>
+
+<br>
+
+| Model | Purpose |
+|---|---|
+| `Business` | Tenant: name, category, country, currency, approval status |
+| `User` | Owner or staff of a business (role, permissions, active flag, OTP and approval fields) |
+| `Category` | Product categories (business-scoped) |
+| `Product` / `ProductVariant` | SKU, barcode, cost and selling price, stock, optional category-specific fields |
+| `Customer` | Name, phone, email, address |
+| `Supplier` | Supplier contact details |
+| `Purchase` / `PurchaseItem` | Supplier purchase invoices and their lines |
+| `Expense` | Title, category, date, amount |
+| `Sale` | `invoiceNo`, `subtotal`, `discount`, `tax`, `total`, `paidAmount`, `paymentStatus`, `paymentMethod`, `orderType`, `tableId`, shipping fields, order status |
+| `SaleItem` | `quantity`, `priceAtSale`, `lineTotal` |
+| `Table` | Restaurant table: number, capacity, status |
+
+</details>
+
+---
+
+<a id="api"></a>
+
+## 🔌 API
+
+All business routes need `Authorization: Bearer <accessToken>`.
+
+<details>
+<summary>🔐 <b>Auth</b> · <code>/api/auth</code></summary>
+
+<br>
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -284,13 +424,23 @@ All business routes require `Authorization: Bearer <accessToken>`.
 | POST | `/logout` | Clear the refresh cookie |
 | POST | `/forgot-password` · `/reset-password` | OTP-based password reset |
 
-### Products
+</details>
+
+<details>
+<summary>📦 <b>Products</b></summary>
+
+<br>
 
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/products/barcode/:barcode` | Fetch a product by scanned barcode |
 
-### Customers
+</details>
+
+<details>
+<summary>👥 <b>Customers</b></summary>
+
+<br>
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -299,7 +449,12 @@ All business routes require `Authorization: Bearer <accessToken>`.
 | GET | `/api/customers/:id` | Customer with sales history |
 | PUT / DELETE | `/api/customers/:id` | Update / delete |
 
-### Sales
+</details>
+
+<details>
+<summary>🧾 <b>Sales</b></summary>
+
+<br>
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -310,23 +465,32 @@ All business routes require `Authorization: Bearer <accessToken>`.
 | GET | `/api/sales/:id/bill` | Download the customer PDF bill |
 | GET | `/api/sales/:id/kitchen-token` | Download the kitchen token PDF (no prices) |
 
-> Categories, products, suppliers, purchases, expenses, reports, staff, tables, the online catalog and e-commerce order-status endpoints are also available. See `backend/src/routes/` for the complete list.
+</details>
+
+> Categories, suppliers, purchases, expenses, reports, staff, tables, the online catalog and e-commerce order-status endpoints are also available. See `backend/src/routes/` for the full list.
 
 ---
 
 ## 🔒 Security
 
-- Passwords hashed with **bcryptjs**; nothing is stored in plain text
-- Short-lived access tokens plus an `httpOnly` refresh cookie
-- Email OTP verification and admin approval before activation
-- Tenant isolation on every query through `businessId`
-- Per-staff **permissions** enforced on the server
-- Atomic writes with Prisma `$transaction` (sale and stock update succeed or fail together)
-- Stock validation: a sale is rejected when stock is insufficient
+| | |
+|---|---|
+| 🔑 | Passwords hashed with **bcryptjs**, never stored in plain text |
+| 🎟️ | Short-lived access tokens plus an `httpOnly` refresh cookie (XSS-safe) |
+| ✉️ | Email OTP verification and admin approval before an account goes live |
+| 🧱 | Tenant isolation on every query through `businessId` |
+| 🛂 | Per-staff **permissions** enforced on the server |
+| ⚛️ | Prisma `$transaction`: sale and stock update succeed or fail together |
+| 🚫 | Stock validation: a sale is rejected when stock is insufficient |
 
 ---
 
 ## 🧰 Troubleshooting
+
+<details>
+<summary>Common errors and fixes (click to open)</summary>
+
+<br>
 
 | Error | Cause | Fix |
 |---|---|---|
@@ -334,25 +498,27 @@ All business routes require `Authorization: Bearer <accessToken>`.
 | `prepared statement "s1" already exists` | Running migrations through the Supabase pooler (port 6543) | Use the **direct** connection (port 5432) in `DIRECT_URL` and point `prisma.config.ts` at it |
 | Prisma Client out of date | Schema changed | Run `npx prisma generate` |
 
+</details>
+
 ---
+
+<a id="roadmap"></a>
 
 ## 🗺️ Roadmap
 
 | Phase | Scope | Status |
-|---|---|---|
-| 1 | Authentication, multi-tenant setup, category selection | ✅ Complete |
-| 2 | Products, categories, variants, inventory, barcode generator | ✅ Complete |
-| 3 | POS billing, invoices, stock updates, `priceAtSale`, PDF prints | ✅ Complete |
-| 4 | Restaurant (tables and KOT), e-commerce, category modules | ✅ Complete |
-| 5 | Customers, suppliers, purchases, expenses, reports (Excel export) | ✅ Complete |
-| 6 | Staff and permissions | ✅ Complete |
-| 6 | Subscriptions, super-admin controls | ⏳ Planned |
-| 7 | Printing polish, testing, security review, deployment | ⏳ Planned |
-| 8 | PWA setup and offline sync | ⏳ Planned |
+|:---:|---|:---:|
+| 1 | Authentication, multi-tenant setup, category selection | ✅ Done |
+| 2 | Products, categories, variants, inventory, barcode generator | ✅ Done |
+| 3 | POS billing, invoices, stock updates, `priceAtSale`, PDF prints | ✅ Done |
+| 4 | Restaurant (tables and KOT), e-commerce, category modules | ✅ Done |
+| 5 | Customers, suppliers, purchases, expenses, reports with Excel export | ✅ Done |
+| 6a | Staff and permissions | ✅ Done |
+| 6b | Subscriptions and super-admin controls | 🔜 Planned |
+| 7 | Printing polish, testing, security review, deployment | 🔜 Planned |
+| 8 | PWA setup and offline sync | 🔜 Planned |
 
-**Planned category modules:** Salon / Barber / Spa (appointments), Gym (memberships, attendance), Education (students, fees), Repair Center (job cards).
-
-**Future add-ons:** WhatsApp bill sharing, Urdu / English toggle, dark / light mode, mobile apps, loyalty points, multi-warehouse support, payment-gateway and delivery integrations.
+**💡 Coming later:** WhatsApp bill sharing · Urdu / English toggle · dark / light mode · mobile apps · loyalty points · multi-warehouse · payment-gateway and delivery integrations
 
 ---
 
@@ -366,9 +532,12 @@ Distributed under the MIT License. See `LICENSE` for details. *(Add a `LICENSE` 
 
 ## 👤 Author
 
-**<Your Name>**
-GitHub: [@your-username](https://github.com/your-username)
+Built by **[@farooq620](https://github.com/farooq620)**
 
----
+<div align="center">
 
-<div align="center">⭐ If you find this project useful, please give it a star!</div>
+⭐ **If OmniBiz helps you, give it a star. It means a lot!** ⭐
+
+<img src="https://capsule-render.vercel.app/api?type=waving&height=120&color=0f4c3f&section=footer" alt="footer wave" width="100%">
+
+</div>
